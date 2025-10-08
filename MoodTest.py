@@ -486,6 +486,8 @@ class StudentPageBreak(PageBreak):
         doc = getattr(self.canv, "_doctemplate", None)
         if doc is not None:
             doc._pending_student_name = self.next_student
+            doc._current_student_name = self.next_student
+        self.canv._current_student_name = self.next_student
         super().draw()
 
 
@@ -2085,6 +2087,7 @@ class App:
         flow: List[Flowable] = []
         for idx, exam in enumerate(exames):
             if idx > 0:
+                flow.append(StudentNameSetter(exam.aluno))
                 flow.append(StudentPageBreak(exam.aluno))
             flow.extend(exam._story())
         if not flow:
